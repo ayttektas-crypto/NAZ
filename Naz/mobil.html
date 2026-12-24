@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Mobilvisning · Fatmanaz Degerli</title>
+  <link rel="icon" href="fd.svg">
+  <link rel="stylesheet" href="fonts/google.css">
+  <style>
+    body {
+      margin: 0;
+      height: 100dvh;
+      overflow: hidden;
+      background: #191817;
+      color: #ede6de;
+      font: 500 11px Manrope, sans-serif;
+    }
+    main {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(var(--scale,1));
+    }
+    iframe {
+      display: block;
+      border: 0;
+      outline: 1px solid #534941;
+      border-radius: 26px;
+      background: #080808;
+      box-shadow: 0 16px 70px #0005;
+    }
+    p { display: flex; justify-content: space-between; margin: 0 10px 15px; letter-spacing: .13em; }
+    a { color: #c2a78a; text-underline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p><span>iPhone 16 · 393 × 852</span><a href="index.html">Åbn i fuld bredde</a></p>
+    <iframe title="Fatmanaz Degerlis CV i mobilformat" width="393" height="852" src="index.html?visning=mobil"></iframe>
+  </main>
+  <script>
+    const preview = document.querySelector('main');
+    function fit() {
+      const scale = Math.min(1, (innerWidth - 24) / 393, (innerHeight - 32) / preview.offsetHeight);
+      preview.style.setProperty('--scale', scale);
+    }
+    addEventListener('resize', fit);
+    fit();
+  </script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <script>
+    // Cover the very first paint only. A stalled script cannot keep it covered.
+    try {
+      if (!location.hash && !sessionStorage.getItem('fd-intro') && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.classList.add('opening');
+        setTimeout(() => document.documentElement.classList.remove('opening'), 1900);
+      }
+    } catch {}
+  </script>
+  <title>Fatmanaz Degerli — Personligt CV</title>
+  <meta name="description" content="Lær Fatmanaz Degerli at kende. Gymnasieelev med erfaring inden for kundeservice, detailhandel og restaurationsbranchen i Herlev og Ballerup.">
+  <link rel="icon" href="fd.svg" type="image/svg+xml">
+  <link rel="preload" href="Billeder/IMG_1380.JPG" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="fonts/google.css">
+  <link rel="stylesheet" href="vendor/aos.css" media="screen">
+  <link rel="stylesheet" href="style.css" media="screen">
+  <link rel="stylesheet" href="print.css" media="print">
+  <script defer src="script.js"></script>
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/lenis.min.js"></script>
+  <script defer src="vendor/aos.js"></script>
+  <script defer src="animations.js"></script>
+  <script defer src="three-background.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="fd" viewBox="0 0 62 58">
+      <path fill="currentColor" d="M1 3h37l.7 13h-1C36 7 32 4.2 24 4.2h-9.6V24h5.3c6 0 7.7-3 8.4-8h1v17h-1c-.7-5-2.4-7.8-8.4-7.8h-5.3v19.6H22V46H1v-1.2h6.6V4.2H1z"/>
+      <path fill="currentColor" fill-rule="evenodd" d="M19 11h17.5C51.3 11 61 19.2 61 33S51.3 55 36.5 55H19v-1.2h12V12.2H19zm18.5 1.2v41.6C48.7 53.8 53 46.3 53 33s-4.3-20.8-15.5-20.8z"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M2 12h19m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.25"/>
+    </symbol>
+  </svg>
+  <a class="skip" href="#om-mig">Gå til CV</a>
+  <div class="intro" hidden aria-hidden="true">
+    <svg><use href="#fd"/></svg><span></span>
+  </div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><i></i><b></b></div>
+  <header class="masthead">
+    <div class="progress" aria-hidden="true"></div>
+    <a class="brand" href="#forside" aria-label="Fatmanaz Degerli – forside">
+      <svg aria-hidden="true"><use href="#fd"/></svg>
+    </a>
+    <button class="menu-toggle" hidden aria-controls="menu" aria-expanded="false">
+      <span>Menu</span><i aria-hidden="true"></i>
+    </button>
+    <nav id="menu" aria-label="Hovedmenu" data-lenis-prevent>
+      <a href="#forside" aria-current="location">Forside</a>
+      <a href="#om-mig">Om mig</a>
+      <a href="#erfaring">Erfaring</a>
+      <a href="#uddannelse">Uddannelse</a>
+      <a href="#kompetencer">Kompetencer</a>
+      <a href="#kontakt">Kontakt <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </header>
+  <main>
+    <section id="forside" class="hero" aria-labelledby="name">
+      <figure class="hero-photo">
+        <div class="hero-frame">
+          <img src="Billeder/IMG_1380.JPG" width="878" height="1560" fetchpriority="high"
+               alt="Fatmanaz i sort frakke med en lille sort taske og guldsmykker">
+        </div>
+      </figure>
+      <div class="hero-copy">
+        <p class="eyebrow">Personligt CV <span></span> Herlev, Danmark</p>
+        <h1 id="name">
+          <span><span>Fatmanaz</span></span>
+          <span><em>Degerli</em></span>
+        </h1>
+        <p class="summary">Gymnasieelev med erfaring inden for<br class="desktop"> kundeservice, detailhandel og restaurationsbranchen.</p>
+        <div class="actions">
+          <a class="button primary" href="#om-mig">Udforsk mit CV <svg class="arrow down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="button" href="#kontakt">Kontakt mig <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="hero-base">
+        <a class="explore" href="#om-mig">
+          <svg width="12" height="34" viewBox="0 0 12 34" fill="none" aria-hidden="true">
+            <path d="M6 0v32m-5-5 5 5 5-5" stroke="currentColor"/>
+          </svg>
+          Scroll for at udforske
+        </a>
+        <div class="pager" role="group" aria-label="Forsidebilleder" hidden>
+          <span class="counter" aria-hidden="true"><span>01</span><i></i>04</span>
+          <button type="button" aria-label="Forrige billede"><svg class="arrow back" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button type="button" aria-label="Næste billede"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <span class="sr-only" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="om-mig" class="profile wrap chapter" aria-labelledby="profile-title">
+      <figure class="portrait photo">
+        <img src="Billeder/IMG_1381.JPG" width="878" height="1560" loading="lazy" decoding="async" alt="Portræt af Fatmanaz Degerli i blødt lys">
+      </figure>
+      <div class="profile-copy">
+        <p class="eyebrow">01 <span>/</span> Profil</p>
+        <h2 id="profile-title">Om <em>mig.</em></h2>
+        <div class="bio">
+          <p>Jeg er en imødekommende og ansvarsbevidst gymnasieelev, der søger et ungejob ved siden af skolen. Jeg har erfaring fra både detailhandlen og restaurationsbranchen, hvor jeg har arbejdet med kundeservice, samarbejde og ansvar.</p>
+          <p>Jeg møder til tiden og gør altid mit bedste for at skabe en god stemning omkring mig. Jeg trives med at møde nye mennesker og lægger stor vægt på at give kunder og gæster en god oplevelse.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Navn</dt><dd>Fatmanaz Degerli</dd></div>
+          <div><dt>Bopæl</dt><dd>Herlev, Danmark</dd></div>
+          <div><dt>Alder</dt><dd>18 år</dd></div>
+          <div><dt>Uddannelse</dt><dd>Borupgaard Gymnasium</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="erfaring" class="chapter work" aria-labelledby="work-title">
+      <div class="wrap">
+        <p class="eyebrow">02 <span>/</span> Erfaring</p>
+        <h2 id="work-title">Erhvervs<wbr>erfaring<em>.</em></h2>
+        <div class="work-layout">
+          <div class="timeline">
+            <span class="timeline-fill" aria-hidden="true"></span>
+            <article class="job">
+              <p class="company">Great Sushi, Ballerup</p>
+              <h3>Tjener</h3>
+              <p class="period">September 2026 – nu</p>
+              <ul>
+                <li>Modtagelse og betjening af gæster.</li>
+                <li>Modtagelse af bestillinger og servering af mad.</li>
+                <li>Sikring af en god gæsteoplevelse.</li>
+                <li>Oprydning og klargøring af borde.</li>
+                <li>Samarbejde med kolleger for at sikre god service.</li>
+              </ul>
+            </article>
+            <article class="job">
+              <p class="company">Føtex, Herlev</p>
+              <h3>Medarbejder</h3>
+              <p class="period">November 2024 – maj 2026</p>
+              <ul>
+                <li>Kundebetjening og hjælp i butikken.</li>
+                <li>Oprydning og service.</li>
+                <li>Arbejde i bagerafdelingen og ved kassen.</li>
+              </ul>
+            </article>
+            <article class="job">
+              <p class="company">REMA 1000</p>
+              <h3>Medarbejder</h3>
+              <p class="period">11. juni 2024 – oktober 2024</p>
+              <ul>
+                <li>Vareopfyldning og kassebetjening.</li>
+                <li>Ansvar for orden og kundeservice.</li>
+              </ul>
+            </article>
+          </div>
+          <figure class="work-photo photo">
+            <img src="Billeder/IMG_1378.JPG" width="1086" height="1448" loading="lazy" decoding="async" alt="Brun lædertaske i en bil med sort interiør">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="uddannelse" class="chapter education" aria-labelledby="education-title">
+      <div class="wrap">
+        <p class="eyebrow">03 <span>/</span> Uddannelse</p>
+        <h2 id="education-title">Uddannelse<em>.</em></h2>
+        <div class="schools">
+          <article>
+            <p class="dates">2024 – 2027</p>
+            <div><h3>Borupgaard Gymnasium</h3></div>
+          </article>
+          <article>
+            <p class="dates"><span>Afsluttet i </span>2024</p>
+            <div><h3>Kildegårdskolen Vest, Herlev</h3><p>Folkeskole</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kompetencer" class="chapter abilities wrap" aria-labelledby="skills-title">
+      <p class="eyebrow">04 <span>/</span> Kompetencer</p>
+      <h2 id="skills-title">Kompetencer<br> <em>&amp; sprog.</em></h2>
+      <div class="skills">
+        <div>
+          <h3>Personlige kompetencer</h3>
+          <ul>
+            <li>Ansvarsbevidst</li>
+            <li>Mødestabil</li>
+            <li>Smilende</li>
+            <li>Imødekommende</li>
+            <li>God til at samarbejde</li>
+            <li>Serviceminded</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Erhvervsmæssige kompetencer</h3>
+          <ul>
+            <li>Kundeservice</li>
+            <li>Kassebetjening</li>
+            <li>Vareopfyldning</li>
+            <li>Gæstebetjening</li>
+            <li>Servering</li>
+            <li>Klargøring og oprydning</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Sprog</h3>
+          <ul>
+            <li>Dansk <span>Flydende</span></li>
+            <li>Engelsk <span>Flydende</span></li>
+            <li>Tyrkisk <span>Flydende</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="gallery" aria-label="Billedserie" role="region">
+      <div class="strip">
+        <figure><img src="Billeder/IMG_1378.JPG" width="1086" height="1448" loading="lazy" decoding="async" alt=""></figure>
+        <figure><img src="Billeder/IMG_1380.JPG" width="878" height="1560" loading="lazy" decoding="async" alt=""></figure>
+        <figure><img src="Billeder/IMG_1379.JPG" width="878" height="1560" loading="lazy" decoding="async" alt=""></figure>
+        <figure><img src="Billeder/IMG_1381.JPG" width="878" height="1560" loading="lazy" decoding="async" alt=""></figure>
+      </div>
+    </div>
+
+    <section id="kontakt" class="contact" aria-labelledby="contact-title">
+      <figure class="contact-photo">
+        <img src="Billeder/IMG_1379.JPG" width="878" height="1560" loading="lazy" decoding="async" alt="Gylden sko og lysrefleksioner på våd asfalt">
+      </figure>
+      <div class="contact-copy wrap">
+        <p class="eyebrow">05 <span>/</span> Kontakt</p>
+        <h2 id="contact-title">Lad os tage<br> <em>en snak.</em></h2>
+        <p class="invite">Jeg er åben for nye muligheder og glæder mig til at høre fra dig.</p>
+        <address>
+          <p>Fatmanaz Degerli<br>Herlev, Danmark</p>
+          <a href="tel:+4551365006">+45 51 36 50 06</a>
+          <a href="mailto:fatmnazdegerli@gmail.com">fatmnazdegerli@gmail.com</a>
+        </address>
+        <div class="actions">
+          <a href="mailto:fatmnazdegerli@gmail.com" class="button primary">Send en e-mail <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="tel:+4551365006" class="button">Ring til mig <svg class="arrow ne" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button type="button" class="print" hidden>Gem CV som PDF <svg class="arrow down" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <noscript><a class="print" href="output/pdf/Fatmanaz-Degerli-CV.pdf" download>Download CV</a></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="#forside" aria-label="Fatmanaz Degerli – forside">
+      <svg aria-hidden="true"><use href="#fd"/></svg>
+    </a>
+    <p>© Fatmanaz Degerli — <span id="year">2026</span></p>
+    <a class="top" href="#forside">Tilbage til toppen <svg class="arrow up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+  <dialog class="viewer" aria-label="Billedserie" data-lenis-prevent>
+    <button class="dismiss" type="button" aria-label="Luk billedserie">
+      Luk
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 3l18 18M21 3L3 21" stroke="currentColor"/>
+      </svg>
+    </button>
+    <div class="viewer-stage"></div>
+    <div class="pager">
+      <button type="button" aria-label="Forrige billede"><svg class="arrow back" aria-hidden="true"><use href="#arrow"/></svg></button>
+      <span class="viewer-position" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" aria-label="Næste billede"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </dialog>
+</body>
+</html>
